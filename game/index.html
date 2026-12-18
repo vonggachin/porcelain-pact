@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PORCELAIN PACT — 青花契约</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <!-- Ink-wash table backdrop, painted in CSS gradients -->
+  <div id="tableGlow" aria-hidden="true"></div>
+
+  <!-- ======= TITLE SCREEN ======= -->
+  <section id="titleScreen" class="screen">
+    <div class="titleSeal" aria-hidden="true">契</div>
+    <h1 id="gameTitle">PORCELAIN&nbsp;PACT</h1>
+    <p id="gameSubtitle">青 花 契 约 · a duel of kiln-masters</p>
+    <p class="titleBlurb">Stamp your seals, read the rival's intent,<br>and fire the perfect hand.</p>
+    <div id="difficultyRow" role="group" aria-label="Difficulty">
+      <button class="diffBtn" data-difficulty="apprentice">Apprentice 窑徒</button>
+      <button class="diffBtn selected" data-difficulty="master">Master 窑师</button>
+      <button class="diffBtn" data-difficulty="grandmaster">Grandmaster 窑神</button>
+    </div>
+    <button id="startBtn">Begin the Duel 开窑</button>
+    <button id="titleHelpBtn" class="ghostBtn">How to play · H</button>
+    <div class="titleSuits" aria-hidden="true">
+      <span class="suitChip cobalt">● Cobalt 瓷</span>
+      <span class="suitChip vermillion">◆ Vermillion 朱</span>
+      <span class="suitChip ink">▲ Ink 墨</span>
+      <span class="suitChip gold">■ Gold 金</span>
+    </div>
+  </section>
+
+  <!-- ======= BATTLE SCREEN ======= -->
+  <section id="battleScreen" class="screen hidden">
+    <header id="enemyPanel" class="fighterPanel">
+      <div class="medallion enemyMedallion" id="enemyMedallion">窑</div>
+      <div class="fighterInfo">
+        <div class="fighterNameRow">
+          <span id="enemyName">Kiln Master</span>
+          <span id="roundBadge">Duel 1 of 3 · Round 1</span>
+        </div>
+        <div class="hpBar"><div id="enemyHpFill" class="hpFill enemyFill"></div>
+          <span id="enemyHpText" class="hpText">40 / 40</span></div>
+        <div id="enemyStatus" class="statusRow"></div>
+      </div>
+      <div id="intentBanner" title="The rival's next move, telegraphed">
+        <span id="intentIcon">⚔</span>
+        <span id="intentText">Intent: Strike 9</span>
+      </div>
+      <div id="enemyHand" aria-label="Opponent hand"></div>
+    </header>
+
+    <main id="tableCenter">
+      <div id="playedSlot" aria-live="polite"></div>
+      <div id="sealTracker" title="Same-suit pairs stamp a Seal. Three seals fire the Pact.">
+        <span class="sealLabel">SEALS 印</span>
+        <span class="sealPip" id="sealPip0">印</span>
+        <span class="sealPip" id="sealPip1">印</span>
+        <span class="sealPip" id="sealPip2">印</span>
+        <span id="sealHint">play 2 of a suit to stamp</span>
+      </div>
+      <div id="battleLog" aria-live="polite"></div>
+    </main>
+
+    <footer id="playerPanel">
+      <div class="fighterPanel playerInfo">
+        <div class="medallion playerMedallion">我</div>
+        <div class="fighterInfo">
+          <div class="fighterNameRow"><span>You · Kiln-Master</span>
+            <span id="deckCounts">Deck 31 · Discard 0</span></div>
+          <div class="hpBar"><div id="playerHpFill" class="hpFill playerFill"></div>
+            <span id="playerHpText" class="hpText">40 / 40</span></div>
+          <div id="playerStatus" class="statusRow"></div>
+        </div>
+        <div id="energyOrbs" title="Energy refills each round"></div>
+      </div>
+      <div id="playerHand" aria-label="Your hand"></div>
+      <div id="battleButtons">
+        <button id="endTurnBtn">End Turn ⏎</button>
+        <button id="helpBtn" class="ghostBtn">Help · H</button>
+        <button id="muteBtn" class="ghostBtn" title="Toggle sound">Sound On</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ======= DRAFT SCREEN ======= -->
+  <section id="draftScreen" class="screen hidden">
+    <h2 id="draftTitle">The kiln cools. Choose a glaze.</h2>
+    <p class="draftBlurb">Add one card to your deck for the next duel. You mend 12 life.</p>
+    <div id="draftChoices"></div>
+  </section>
+
+  <!-- ======= END SCREEN (victory / defeat) ======= -->
+  <section id="endScreen" class="screen hidden">
+    <div id="endSeal" aria-hidden="true">胜</div>
+    <h2 id="endTitle">VICTORY</h2>
+    <p id="endBlurb"></p>
+    <div id="endStats"></div>
+    <button id="againBtn">Fire Another Kiln 再来</button>
+    <button id="endTitleBtn" class="ghostBtn">Back to Title</button>
+  </section>
+
+  <!-- ======= HELP OVERLAY ======= -->
+  <div id="helpOverlay" class="hidden" role="dialog" aria-label="How to play">
+    <div id="helpCard">
+      <h2>How to Play 玩法</h2>
+      <ul>
+        <li><b>Goal:</b> defeat three rival kiln-masters in a row. Between duels you draft 1 of 3 cards.</li>
+        <li><b>Energy:</b> refills every round (3, growing to 5). Cards cost the number in their corner orb.</li>
+        <li><b>Intent:</b> the rival's next move is always shown. Shield before a big Strike; race a Heal.</li>
+        <li><b>Seals 印:</b> play 2 cards of the same suit in one round to stamp a Seal (deal 3, gain 2 shield). Three Seals fire the <b>Pact</b>: deal 10 and heal 6.</li>
+        <li><b>Suits</b> differ by colour <i>and</i> shape: <span class="cobaltText">● Cobalt 瓷</span> balanced, <span class="vermillionText">◆ Vermillion 朱</span> burn, <span class="inkText">▲ Ink 墨</span> freeze &amp; poison, <span class="goldText">■ Gold 金</span> mend &amp; energy.</li>
+        <li><b>Status:</b> Burn/Poison tick at round start. Freeze halves the rival's next attack. Shield absorbs damage first.</li>
+        <li><b>Keys:</b> 1–7 play a card · E / Enter end turn · H help · M mute. Mouse works everywhere.</li>
+      </ul>
+      <button id="closeHelpBtn">Close</button>
+    </div>
+  </div>
+
+  <div id="fxLayer" aria-hidden="true"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
